@@ -30,7 +30,8 @@ class QuestionnaireApiRepositoryImpl implements QuestionnaireApiRepository {
       questionnaireSessionRead = await _restClient.questionnaire
           .getQuestionnaireSessionApiV1QuestionnaireUsersUserIdSessionGet(
             userId: userId,
-          );
+          )
+          .timeout(const Duration(seconds: 10));
     } catch (_) {
       return left(const ApiFailureDto());
     }
@@ -53,11 +54,11 @@ class QuestionnaireApiRepositoryImpl implements QuestionnaireApiRepository {
     final QuestionnaireSessionRead questionnaireSessionRead;
 
     try {
-
       questionnaireSessionRead = await _restClient.questionnaire
           .startQuestionnaireApiV1QuestionnaireStartPost(
             body: body,
-          );
+          )
+          .timeout(const Duration(seconds: 10));
     } catch (_) {
       return left(const ApiFailureDto());
     }
@@ -96,7 +97,8 @@ class QuestionnaireApiRepositoryImpl implements QuestionnaireApiRepository {
           .submitAnswerApiV1QuestionnaireUsersUserIdAnswersPost(
             userId: userId,
             body: body,
-          );
+          )
+          .timeout(const Duration(seconds: 10));
     } catch (_) {
       return left(const ApiFailureDto());
     }
