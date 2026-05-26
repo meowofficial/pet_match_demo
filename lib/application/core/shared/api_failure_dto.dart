@@ -1,0 +1,3 @@
+class ApiFailureDto {
+  const ApiFailureDto();
+}

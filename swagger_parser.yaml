@@ -1,0 +1,6 @@
+swagger_parser:
+  schema_path: 'lib/frameworks/infrastructure/core/api/openapi.json'
+  output_directory: 'lib/frameworks/infrastructure/core/api'
+  client_postfix: 'Api'
+  language: dart
+  json_serializer: json_serializable
